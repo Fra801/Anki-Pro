@@ -1,0 +1,54 @@
+/* Tema "mascaras": libro «Las 77 máscaras del poder humano».
+   Se usa en la app (index.html) y en las tarjetas exportadas a Anki (tools/export_anki.py).
+   La placa de cada máscara la arma MK(n) de mazos/mascaras.js. */
+
+.th-mascaras{--accent:#9a6b1f;--acc-bg:rgba(154,107,31,.09);--velo:#2a1830}
+@media (prefers-color-scheme:dark){.th-mascaras{--accent:#e0b964;--acc-bg:rgba(224,185,100,.12)}}
+.nightMode .th-mascaras,.night_mode .th-mascaras,.th-mascaras.nightMode{--accent:#e0b964;--acc-bg:rgba(224,185,100,.12)}
+
+/* Tarjeta: filete dorado arriba y una máscara de teatro como marca de agua (sin rasgos, no delata la respuesta) */
+.th-mascaras .card,.th-mascaras .ap-card{position:relative;overflow:hidden;border-top:3px solid var(--accent)}
+.th-mascaras .card::after,.th-mascaras .ap-card::after{content:"";position:absolute;right:-18px;bottom:-14px;width:150px;height:112px;pointer-events:none;opacity:.07;
+  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120'%3E%3Cpath d='M18 50C18 34 44 26 80 34C116 26 142 34 142 50C142 70 124 82 106 80C94 79 88 70 80 70C72 70 66 79 54 80C36 82 18 70 18 50ZM39 52Q54 42 69 52Q54 58 39 52ZM91 52Q106 42 121 52Q106 58 91 52Z' fill='%239a6b1f' fill-rule='evenodd'/%3E%3C/svg%3E")}
+.th-mascaras .card > *,.th-mascaras .ap-card > *{position:relative;z-index:1}
+.th-mascaras .q{letter-spacing:-.005em}
+.th-mascaras .a strong,.th-mascaras .det em{color:var(--accent)}
+.th-mascaras .det em{font-style:normal;font-weight:600}
+
+/* Placa de la máscara */
+.mk{position:relative;display:flex;align-items:center;gap:14px;margin:2px 0 12px;padding:14px 16px;border-radius:16px;overflow:hidden;color:#f4ead8;
+  background:radial-gradient(120% 140% at 22% 40%,#45294c 0%,#2a1830 45%,#140b18 100%);
+  border:1px solid rgba(224,185,100,.55);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),0 10px 26px -14px rgba(42,24,48,.9);
+  animation:mk-in .55s cubic-bezier(.2,.8,.2,1) both}
+.mk::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,236,190,.16) 50%,transparent 65%);transform:translateX(-120%);animation:mk-luz 1.6s .35s ease-out both}
+.mk-art{flex:0 0 42%;max-width:168px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+.mk-art svg{display:block;width:100%;height:auto;overflow:visible;animation:mk-sube .7s .1s cubic-bezier(.2,.8,.2,1) both}
+.mk-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mk-n{font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#e0b964}
+.mk-n::after{content:"";display:block;width:34px;height:1px;margin-top:5px;background:linear-gradient(90deg,#e0b964,transparent)}
+.th-mascaras .a .mk-nom,.mk-nom{font-family:Fraunces,"AP Fraunces",serif;font-weight:600;font-size:1.28rem;line-height:1.15;color:#fff8ea}
+.mk-lema{font-family:Fraunces,"AP Fraunces",serif;font-style:italic;font-size:.82rem;line-height:1.3;color:rgba(244,234,216,.72)}
+.mk-lema::before{content:"«"}.mk-lema::after{content:"»"}
+.mk-clave{margin:0}
+.mk-6 svg{color:#f4ead8}
+
+/* Movimiento propio de algunas máscaras */
+.mk-hue{animation:mk-hue 9s linear infinite}
+.mk-flota{animation:mk-flota 4.5s ease-in-out infinite}
+.mk-niebla{animation:mk-niebla 6s ease-in-out infinite alternate}
+.mk-brillo{animation:mk-brillo 2.8s ease-in-out infinite}
+.mk-nada{animation:mk-nada 4s ease-in-out infinite}
+@keyframes mk-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes mk-luz{to{transform:translateX(120%)}}
+@keyframes mk-sube{from{opacity:0;transform:translateY(10px) rotate(-4deg) scale(.92)}to{opacity:1;transform:none}}
+@keyframes mk-hue{to{filter:hue-rotate(360deg)}}
+@keyframes mk-flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes mk-niebla{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
+@keyframes mk-brillo{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes mk-nada{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.mk,.mk::before,.mk-art svg,.mk-hue,.mk-flota,.mk-niebla,.mk-brillo,.mk-nada{animation:none}.mk::before{display:none}}
+
+/* Pantallas angostas y lista de tarjetas */
+@media (max-width:360px){.mk{flex-direction:column;text-align:center}.mk-art{flex-basis:auto;width:62%}.mk-n::after{margin:5px auto 0}}
+.brw .mk{padding:10px 12px;gap:10px}.brw .mk-art{max-width:96px}.brw .mk-nom{font-size:1.02rem}
