@@ -1,0 +1,53 @@
+/* Tema "autocad": mazos de AutoCAD.
+   Se usa en la app (index.html) y en las tarjetas exportadas a Anki (tools/export_anki.py).
+   La pantalla de cada respuesta la arma CAD(...) de mazos/autocad.js.
+   Tarjeta sobre papel de plano con rejilla; área de dibujo oscura como el espacio modelo de AutoCAD. */
+
+.th-autocad{--accent:#d42a2a;--acc-bg:rgba(212,42,42,.08);--plano:#1f5fa8;--grid:rgba(31,95,168,.07);--grid2:rgba(31,95,168,.13)}
+@media (prefers-color-scheme:dark){.th-autocad{--accent:#ff6b6b;--acc-bg:rgba(255,107,107,.12);--plano:#4fd1e3;--grid:rgba(79,209,227,.05);--grid2:rgba(79,209,227,.10)}}
+.nightMode .th-autocad,.night_mode .th-autocad,.th-autocad.nightMode{--accent:#ff6b6b;--acc-bg:rgba(255,107,107,.12);--plano:#4fd1e3;--grid:rgba(79,209,227,.05);--grid2:rgba(79,209,227,.10)}
+
+/* Tarjeta: papel de plano con rejilla menor y mayor, filete rojo arriba y un cursor en cruz como marca de agua */
+.th-autocad .card,.th-autocad .ap-card{position:relative;overflow:hidden;border-top:3px solid var(--accent);
+  background-color:var(--card);
+  background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:-1px -1px}
+.th-autocad .card::after,.th-autocad .ap-card::after{content:"";position:absolute;right:-10px;bottom:-10px;width:120px;height:120px;pointer-events:none;opacity:.10;
+  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23d42a2a' stroke-width='2'%3E%3Cpath d='M50 6V94M6 50H94'/%3E%3Crect x='42' y='42' width='16' height='16'/%3E%3C/svg%3E")}
+.th-autocad .card > *,.th-autocad .ap-card > *{position:relative;z-index:1}
+.th-autocad .a strong{color:var(--plano)}
+.th-autocad .det strong{color:var(--plano)}
+
+/* Pantalla de AutoCAD en la respuesta */
+.cad{margin:2px 0 6px;border-radius:12px;overflow:hidden;border:1px solid #3a4352;background:#2b3240;color:#e9eef3;
+  box-shadow:0 12px 26px -16px rgba(10,16,26,.9);font-family:Inter,system-ui,sans-serif;animation:cad-in .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cad-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cad-tt{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px 7px;background:linear-gradient(#3b4453,#323a48)}
+.cad-tt b{font-size:1.05rem;font-weight:700;letter-spacing:.01em;color:#fff;display:flex;align-items:center;gap:8px}
+.cad-tt b::before{content:"A";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:4px;background:#d42a2a;color:#fff;font:800 .8rem/1 Inter,system-ui,sans-serif;flex:0 0 auto}
+.cad-tt code{font:600 .78rem/1 Consolas,Menlo,monospace;color:#62d26f;background:#1b2028;border:1px solid #465062;border-radius:6px;padding:4px 7px;white-space:nowrap}
+.cad-rb{display:flex;flex-wrap:wrap;align-items:center;gap:3px;padding:6px 10px;background:#262d39;border-top:1px solid #444e5f;border-bottom:1px solid #1a1f27;font-size:.72rem}
+.cad-rb span{padding:2px 7px;border-radius:4px;color:#c3ccd8;background:#323a48}
+.cad-rb span:first-child{color:#fff;background:#3d6fb6}
+.cad-rb span.on{color:#fff;background:#4b5566;box-shadow:inset 0 -2px 0 #4fd1e3;font-weight:600}
+.cad-rb i{font-style:normal;color:#7d8898}
+.cad-vp{position:relative;background-color:#212830;line-height:0;
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:50px 50px,50px 50px,10px 10px,10px 10px}
+.cad-vp svg{display:block;width:100%;height:auto}
+.cad-vp::after{content:"";position:absolute;left:8px;bottom:8px;width:26px;height:26px;pointer-events:none;
+  background:no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke-width='2'%3E%3Cpath d='M3 23H22' stroke='%23ff5a5a'/%3E%3Cpath d='M19 20L23 23L19 26' stroke='%23ff5a5a'/%3E%3Cpath d='M3 23V4' stroke='%2362d26f'/%3E%3Cpath d='M0 7L3 3L6 7' stroke='%2362d26f'/%3E%3C/svg%3E")}
+.cad-cl{padding:7px 12px 8px;background:#1b2028;border-top:1px solid #3a4352;font:.76rem/1.5 Consolas,Menlo,monospace;color:#e9eef3}
+.cad-cl span{color:#7d8898}
+.cad-cl i{display:inline-block;width:7px;height:.95em;margin-left:3px;vertical-align:-2px;background:#e9eef3;animation:cad-cur 1s steps(1) infinite}
+@keyframes cad-cur{50%{opacity:0}}
+
+/* Distinciones */
+.cad-cmp{width:100%;border-collapse:collapse;margin:6px 0 2px;font-size:.84rem;line-height:1.32}
+.cad-cmp th{font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:#323a48;padding:6px 7px;text-align:left;vertical-align:bottom}
+.cad-cmp th:first-child{background:#262d39}
+.cad-cmp td{padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top;background:var(--card)}
+.cad-cmp td:first-child{font-weight:600;color:var(--mute);font-size:.78rem}
+.cad-cmp tr:nth-child(even) td{background:var(--acc-bg)}

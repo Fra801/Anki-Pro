@@ -16,6 +16,7 @@ Mazos incluidos:
 | Balística aplicada al tiro de largo alcance (Bryan Litz, 3ª ed.; original: *Applied Ballistics for Long Range Shooting*) — con submazos por capítulo | Libro completo: cap. 1 a 19, resumen y apéndice B | 344 |
 | Balística: teoría y diseño de armas y municiones (Carlucci y Jacobson, 3ª ed.; original: *Ballistics: Theory and Design of Guns and Ammunition*) — Partes 1 a 3 | Cap. 1 a 6 (balística interior), cap. 7 a 14 (balística exterior) y cap. 15 a 21 (balística terminal) | 590 |
 | Las 77 máscaras del poder humano (Phon Piseth) — casos prácticos, con submazos por parte | Las 77 máscaras (9 partes), 3 casos por máscara, con dibujo de cada máscara | 231 |
+| AutoCAD · Ficha Inicio — casos prácticos: la respuesta es el comando, con su ruta en la cinta, el nombre global y un dibujo estilo AutoCAD | Los 9 paneles de la ficha Inicio y 12 distinciones | 121 |
 
 Las tarjetas salen en orden aleatorio (el mismo en todos tus dispositivos). Tocás **Mostrar respuesta**, y después elegís **Otra vez**, **Difícil**, **Bien** o **Fácil**. Cada botón muestra cuándo vuelve la tarjeta. Debajo de cada respuesta podés desplegar el texto completo del artículo.
 
